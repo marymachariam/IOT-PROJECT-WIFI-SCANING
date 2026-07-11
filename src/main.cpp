@@ -9,8 +9,8 @@ int blinkInterval = 500;
 unsigned long previousMillis = 0; 
 bool ledState = LOW;
 
-const char* SSID = "ANITAB LAB";
-const char* Pass = "Akirachix@2011";
+const char* SSID = "";
+const char* Pass = "";
 
 String Page() {
   int scanResult = WiFi.scanComplete();
