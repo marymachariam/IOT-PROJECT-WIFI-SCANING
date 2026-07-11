@@ -22,7 +22,7 @@ String Page() {
   String networkList = "";
 
   if (scanResult == WIFI_SCAN_RUNNING) {
-    networkList = "<p style='color:#7f8c8d; font-style:italic;'>🔄 Scanning networks... please refresh.</p>";
+    networkList = "<p style='color:#7f8c8d; font-style:italic;'> Scanning networks... please refresh.</p>";
   } 
   else if (scanResult > 0) {
     for (int i = 0; i < scanResult; i++) {
@@ -86,7 +86,9 @@ void setup() {
   
   WiFi.mode(WIFI_AP_STA);
   WiFi.softAP(SSID, Pass);
-  
+  Serial.print("Soft AP started......... ");
+  Serial.println(WiFi.softAPIP());
+
   WiFi.scanNetworks(true, false);
 
   server.on("/", handleRoot);
